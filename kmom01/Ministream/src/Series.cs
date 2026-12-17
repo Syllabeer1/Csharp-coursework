@@ -1,0 +1,47 @@
+
+namespace MiniStream.src;
+
+public class Series : Video
+{
+
+    private int _numberOfSeasons;
+
+    public const string MEDIA_TYPE = "SERIES";
+
+
+    public Series(string title, int year, string director, string genre, int numberOfSeasons) : base (title, year, director, genre)
+    {
+        this._numberOfSeasons = numberOfSeasons;
+    }
+
+
+    public override string ToFileFormat()
+
+    {
+        return ($"SERIES;{base.ToFileFormat().Replace("VIDEO;", "")};{this._numberOfSeasons}");
+    }
+
+    public override List<string> GetMediaInfo()
+    {
+          
+            List<string> mediaInfo = base.GetMediaInfo();
+
+            mediaInfo.Add($"Antal säsonger: {this._numberOfSeasons}");
+
+            return mediaInfo;
+        
+    }
+
+    public static new List<string> Prompts()
+    {
+        List<string> prompts = Video.Prompts();
+
+        prompts.Add("Antal säsonger: ");
+
+
+        return prompts;
+    }
+
+
+    
+}
