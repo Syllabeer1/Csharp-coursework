@@ -1,0 +1,7 @@
+16,Kasper,106,6
+15,Kasper,101,6
+16,Pongo,101,6
+10,Polle,112,6
+29,Rollo,101,6
+4,Pongo,129,20
+17,Rikard,109,6
